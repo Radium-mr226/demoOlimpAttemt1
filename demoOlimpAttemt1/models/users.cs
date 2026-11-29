@@ -44,9 +44,7 @@ namespace demoOlimpAttemt1.models
         [StringLength(200)]
         public string passport_given_by { get; set; }
 
-        [Required]
-        [StringLength(10)]
-        public string passport_given_date { get; set; }
+        public DateTime passport_given_date { get; set; }
 
         [Required]
         [StringLength(150)]

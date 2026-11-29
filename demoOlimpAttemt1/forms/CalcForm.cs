@@ -31,6 +31,9 @@ namespace demoOlimpAttemt1.forms
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
+            numericUpDown1.Value = 0;
+            numericUpDown2.Value = 0;
+            numericUpDown3.Value = 0;
             _sum = 0;
             if (comboBox1.SelectedIndex != 0)
             {
@@ -75,8 +78,11 @@ namespace demoOlimpAttemt1.forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-            compareStorage.Items.RemoveAll(p => p.idTarif == (int)comboBox1.SelectedValue);
-            compareStorage.Items.Add(BuildItem());
+            if (comboBox1.SelectedIndex != 0)
+            {
+                compareStorage.Items.RemoveAll(p => p.idTarif == (int)comboBox1.SelectedValue);
+                compareStorage.Items.Add(BuildItem());
+            }
         }
 
         private compareTarif BuildItem()
@@ -106,7 +112,8 @@ namespace demoOlimpAttemt1.forms
 
         private void button2_Click(object sender, EventArgs e)
         {
-
+            CompareForm compareForm = new CompareForm();
+            compareForm.ShowDialog();
         }
     }
 }

@@ -62,9 +62,7 @@ namespace demoOlimpAttemt1.models
                 .HasForeignKey(e => e.tarif_id)
                 .WillCascadeOnDelete(false);
 
-            modelBuilder.Entity<users>()
-                .Property(e => e.passport_given_date)
-                .IsFixedLength();
+            
 
             modelBuilder.Entity<users>()
                 .HasMany(e => e.contracts)

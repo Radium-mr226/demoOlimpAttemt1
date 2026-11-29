@@ -1525,7 +1525,7 @@ namespace demoOlimpAttemt1 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public contractsRow AddcontractsRow(usersRow parentusersRowByFK_contracts_users, tarifRow parenttarifRowByFK_contracts_tarif, string phone_number, string contract_date, decimal total_cost, int extra_min, int extra_gb, int extra_sms) {
+            public contractsRow AddcontractsRow(usersRow parentusersRowByFK_contracts_users, tarifRow parenttarifRowByFK_contracts_tarif, string phone_number, System.DateTime contract_date, decimal total_cost, int extra_min, int extra_gb, int extra_sms) {
                 contractsRow rowcontractsRow = ((contractsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -1594,7 +1594,7 @@ namespace demoOlimpAttemt1 {
                 base.Columns.Add(this.columntarif_id);
                 this.columnphone_number = new global::System.Data.DataColumn("phone_number", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnphone_number);
-                this.columncontract_date = new global::System.Data.DataColumn("contract_date", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columncontract_date = new global::System.Data.DataColumn("contract_date", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columncontract_date);
                 this.columntotal_cost = new global::System.Data.DataColumn("total_cost", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columntotal_cost);
@@ -1617,7 +1617,6 @@ namespace demoOlimpAttemt1 {
                 this.columnphone_number.AllowDBNull = false;
                 this.columnphone_number.MaxLength = 50;
                 this.columncontract_date.AllowDBNull = false;
-                this.columncontract_date.MaxLength = 50;
                 this.columntotal_cost.AllowDBNull = false;
                 this.columnextra_min.AllowDBNull = false;
                 this.columnextra_gb.AllowDBNull = false;
@@ -2347,7 +2346,7 @@ namespace demoOlimpAttemt1 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public usersRow AddusersRow(string name, string s_name, string l_name, System.DateTime birthday, string passport_seria, string passport_number, string passport_given_by, string passport_given_date, string address, string phone_number, string login, string password) {
+            public usersRow AddusersRow(string name, string s_name, string l_name, System.DateTime birthday, string passport_seria, string passport_number, string passport_given_by, System.DateTime passport_given_date, string address, string phone_number, string login, string password) {
                 usersRow rowusersRow = ((usersRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -2426,7 +2425,7 @@ namespace demoOlimpAttemt1 {
                 base.Columns.Add(this.columnpassport_number);
                 this.columnpassport_given_by = new global::System.Data.DataColumn("passport_given_by", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnpassport_given_by);
-                this.columnpassport_given_date = new global::System.Data.DataColumn("passport_given_date", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnpassport_given_date = new global::System.Data.DataColumn("passport_given_date", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnpassport_given_date);
                 this.columnaddress = new global::System.Data.DataColumn("address", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnaddress);
@@ -2458,7 +2457,6 @@ namespace demoOlimpAttemt1 {
                 this.columnpassport_given_by.AllowDBNull = false;
                 this.columnpassport_given_by.MaxLength = 200;
                 this.columnpassport_given_date.AllowDBNull = false;
-                this.columnpassport_given_date.MaxLength = 10;
                 this.columnaddress.AllowDBNull = false;
                 this.columnaddress.MaxLength = 150;
                 this.columnphone_number.AllowDBNull = false;
@@ -2830,9 +2828,9 @@ namespace demoOlimpAttemt1 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string contract_date {
+            public System.DateTime contract_date {
                 get {
-                    return ((string)(this[this.tablecontracts.contract_dateColumn]));
+                    return ((global::System.DateTime)(this[this.tablecontracts.contract_dateColumn]));
                 }
                 set {
                     this[this.tablecontracts.contract_dateColumn] = value;
@@ -3168,9 +3166,9 @@ namespace demoOlimpAttemt1 {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
-            public string passport_given_date {
+            public System.DateTime passport_given_date {
                 get {
-                    return ((string)(this[this.tableusers.passport_given_dateColumn]));
+                    return ((global::System.DateTime)(this[this.tableusers.passport_given_dateColumn]));
                 }
                 set {
                     this[this.tableusers.passport_given_dateColumn] = value;
@@ -4504,7 +4502,7 @@ SELECT id_add_sms, add_sms_quan, add_sms_cost FROM additional_sms WHERE (id_add_
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_user_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "user_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_tarif_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "tarif_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_total_cost", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 18, 0, "total_cost", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_extra_min", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_min", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_extra_gb", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_gb", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -4517,7 +4515,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@user_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "user_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@tarif_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "tarif_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@total_cost", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 18, 0, "total_cost", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@extra_min", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_min", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@extra_gb", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_gb", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -4530,7 +4528,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@user_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "user_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@tarif_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "tarif_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@total_cost", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 18, 0, "total_cost", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@extra_min", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_min", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@extra_gb", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_gb", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -4539,7 +4537,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_user_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "user_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_tarif_id", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "tarif_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_total_cost", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 18, 0, "total_cost", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_extra_min", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_min", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_extra_gb", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "extra_gb", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -4622,7 +4620,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
-        public virtual int Delete(int Original_id_contract, int Original_user_id, int Original_tarif_id, string Original_phone_number, string Original_contract_date, decimal Original_total_cost, int Original_extra_min, int Original_extra_gb, int Original_extra_sms) {
+        public virtual int Delete(int Original_id_contract, int Original_user_id, int Original_tarif_id, string Original_phone_number, System.DateTime Original_contract_date, decimal Original_total_cost, int Original_extra_min, int Original_extra_gb, int Original_extra_sms) {
             this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_id_contract));
             this.Adapter.DeleteCommand.Parameters[1].Value = ((int)(Original_user_id));
             this.Adapter.DeleteCommand.Parameters[2].Value = ((int)(Original_tarif_id));
@@ -4632,12 +4630,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             else {
                 this.Adapter.DeleteCommand.Parameters[3].Value = ((string)(Original_phone_number));
             }
-            if ((Original_contract_date == null)) {
-                throw new global::System.ArgumentNullException("Original_contract_date");
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[4].Value = ((string)(Original_contract_date));
-            }
+            this.Adapter.DeleteCommand.Parameters[4].Value = ((System.DateTime)(Original_contract_date));
             this.Adapter.DeleteCommand.Parameters[5].Value = ((decimal)(Original_total_cost));
             this.Adapter.DeleteCommand.Parameters[6].Value = ((int)(Original_extra_min));
             this.Adapter.DeleteCommand.Parameters[7].Value = ((int)(Original_extra_gb));
@@ -4662,7 +4655,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(int user_id, int tarif_id, string phone_number, string contract_date, decimal total_cost, int extra_min, int extra_gb, int extra_sms) {
+        public virtual int Insert(int user_id, int tarif_id, string phone_number, System.DateTime contract_date, decimal total_cost, int extra_min, int extra_gb, int extra_sms) {
             this.Adapter.InsertCommand.Parameters[0].Value = ((int)(user_id));
             this.Adapter.InsertCommand.Parameters[1].Value = ((int)(tarif_id));
             if ((phone_number == null)) {
@@ -4671,12 +4664,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             else {
                 this.Adapter.InsertCommand.Parameters[2].Value = ((string)(phone_number));
             }
-            if ((contract_date == null)) {
-                throw new global::System.ArgumentNullException("contract_date");
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[3].Value = ((string)(contract_date));
-            }
+            this.Adapter.InsertCommand.Parameters[3].Value = ((System.DateTime)(contract_date));
             this.Adapter.InsertCommand.Parameters[4].Value = ((decimal)(total_cost));
             this.Adapter.InsertCommand.Parameters[5].Value = ((int)(extra_min));
             this.Adapter.InsertCommand.Parameters[6].Value = ((int)(extra_gb));
@@ -4705,7 +4693,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
                     int user_id, 
                     int tarif_id, 
                     string phone_number, 
-                    string contract_date, 
+                    System.DateTime contract_date, 
                     decimal total_cost, 
                     int extra_min, 
                     int extra_gb, 
@@ -4714,7 +4702,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
                     int Original_user_id, 
                     int Original_tarif_id, 
                     string Original_phone_number, 
-                    string Original_contract_date, 
+                    System.DateTime Original_contract_date, 
                     decimal Original_total_cost, 
                     int Original_extra_min, 
                     int Original_extra_gb, 
@@ -4728,12 +4716,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             else {
                 this.Adapter.UpdateCommand.Parameters[2].Value = ((string)(phone_number));
             }
-            if ((contract_date == null)) {
-                throw new global::System.ArgumentNullException("contract_date");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[3].Value = ((string)(contract_date));
-            }
+            this.Adapter.UpdateCommand.Parameters[3].Value = ((System.DateTime)(contract_date));
             this.Adapter.UpdateCommand.Parameters[4].Value = ((decimal)(total_cost));
             this.Adapter.UpdateCommand.Parameters[5].Value = ((int)(extra_min));
             this.Adapter.UpdateCommand.Parameters[6].Value = ((int)(extra_gb));
@@ -4747,12 +4730,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
             else {
                 this.Adapter.UpdateCommand.Parameters[11].Value = ((string)(Original_phone_number));
             }
-            if ((Original_contract_date == null)) {
-                throw new global::System.ArgumentNullException("Original_contract_date");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[12].Value = ((string)(Original_contract_date));
-            }
+            this.Adapter.UpdateCommand.Parameters[12].Value = ((System.DateTime)(Original_contract_date));
             this.Adapter.UpdateCommand.Parameters[13].Value = ((decimal)(Original_total_cost));
             this.Adapter.UpdateCommand.Parameters[14].Value = ((int)(Original_extra_min));
             this.Adapter.UpdateCommand.Parameters[15].Value = ((int)(Original_extra_gb));
@@ -4782,7 +4760,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
                     int user_id, 
                     int tarif_id, 
                     string phone_number, 
-                    string contract_date, 
+                    System.DateTime contract_date, 
                     decimal total_cost, 
                     int extra_min, 
                     int extra_gb, 
@@ -4791,7 +4769,7 @@ SELECT id_contract, user_id, tarif_id, phone_number, contract_date, total_cost, 
                     int Original_user_id, 
                     int Original_tarif_id, 
                     string Original_phone_number, 
-                    string Original_contract_date, 
+                    System.DateTime Original_contract_date, 
                     decimal Original_total_cost, 
                     int Original_extra_min, 
                     int Original_extra_gb, 
@@ -5362,7 +5340,7 @@ SELECT id_tarif, tarif_name, min_quan, gb_quan, sms_quan, add_min_id, add_gb_id,
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_seria", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_seria", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_number", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_given_by", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_by", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_given_date", global::System.Data.SqlDbType.NChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_given_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_address", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "address", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_login", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "login", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -5379,7 +5357,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_seria", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_seria", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_given_by", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_by", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_given_date", global::System.Data.SqlDbType.NChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_given_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@address", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "address", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@login", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "login", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -5396,7 +5374,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_seria", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_seria", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_given_by", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_by", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_given_date", global::System.Data.SqlDbType.NChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@passport_given_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@address", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "address", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@login", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "login", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -5409,7 +5387,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_seria", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_seria", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_number", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_given_by", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_by", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_given_date", global::System.Data.SqlDbType.NChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_passport_given_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "passport_given_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_address", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "address", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_phone_number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "phone_number", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_login", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "login", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -5493,7 +5471,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
-        public virtual int Delete(int Original_id_user, string Original_name, string Original_s_name, string Original_l_name, System.DateTime Original_birthday, string Original_passport_seria, string Original_passport_number, string Original_passport_given_by, string Original_passport_given_date, string Original_address, string Original_phone_number, string Original_login, string Original_password) {
+        public virtual int Delete(int Original_id_user, string Original_name, string Original_s_name, string Original_l_name, System.DateTime Original_birthday, string Original_passport_seria, string Original_passport_number, string Original_passport_given_by, System.DateTime Original_passport_given_date, string Original_address, string Original_phone_number, string Original_login, string Original_password) {
             this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_id_user));
             if ((Original_name == null)) {
                 throw new global::System.ArgumentNullException("Original_name");
@@ -5532,12 +5510,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             else {
                 this.Adapter.DeleteCommand.Parameters[7].Value = ((string)(Original_passport_given_by));
             }
-            if ((Original_passport_given_date == null)) {
-                throw new global::System.ArgumentNullException("Original_passport_given_date");
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[8].Value = ((string)(Original_passport_given_date));
-            }
+            this.Adapter.DeleteCommand.Parameters[8].Value = ((System.DateTime)(Original_passport_given_date));
             if ((Original_address == null)) {
                 throw new global::System.ArgumentNullException("Original_address");
             }
@@ -5582,7 +5555,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(string name, string s_name, string l_name, System.DateTime birthday, string passport_seria, string passport_number, string passport_given_by, string passport_given_date, string address, string phone_number, string login, string password) {
+        public virtual int Insert(string name, string s_name, string l_name, System.DateTime birthday, string passport_seria, string passport_number, string passport_given_by, System.DateTime passport_given_date, string address, string phone_number, string login, string password) {
             if ((name == null)) {
                 throw new global::System.ArgumentNullException("name");
             }
@@ -5620,12 +5593,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             else {
                 this.Adapter.InsertCommand.Parameters[6].Value = ((string)(passport_given_by));
             }
-            if ((passport_given_date == null)) {
-                throw new global::System.ArgumentNullException("passport_given_date");
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[7].Value = ((string)(passport_given_date));
-            }
+            this.Adapter.InsertCommand.Parameters[7].Value = ((System.DateTime)(passport_given_date));
             if ((address == null)) {
                 throw new global::System.ArgumentNullException("address");
             }
@@ -5678,7 +5646,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
                     string passport_seria, 
                     string passport_number, 
                     string passport_given_by, 
-                    string passport_given_date, 
+                    System.DateTime passport_given_date, 
                     string address, 
                     string phone_number, 
                     string login, 
@@ -5691,7 +5659,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
                     string Original_passport_seria, 
                     string Original_passport_number, 
                     string Original_passport_given_by, 
-                    string Original_passport_given_date, 
+                    System.DateTime Original_passport_given_date, 
                     string Original_address, 
                     string Original_phone_number, 
                     string Original_login, 
@@ -5734,12 +5702,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             else {
                 this.Adapter.UpdateCommand.Parameters[6].Value = ((string)(passport_given_by));
             }
-            if ((passport_given_date == null)) {
-                throw new global::System.ArgumentNullException("passport_given_date");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[7].Value = ((string)(passport_given_date));
-            }
+            this.Adapter.UpdateCommand.Parameters[7].Value = ((System.DateTime)(passport_given_date));
             if ((address == null)) {
                 throw new global::System.ArgumentNullException("address");
             }
@@ -5802,12 +5765,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
             else {
                 this.Adapter.UpdateCommand.Parameters[19].Value = ((string)(Original_passport_given_by));
             }
-            if ((Original_passport_given_date == null)) {
-                throw new global::System.ArgumentNullException("Original_passport_given_date");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[20].Value = ((string)(Original_passport_given_date));
-            }
+            this.Adapter.UpdateCommand.Parameters[20].Value = ((System.DateTime)(Original_passport_given_date));
             if ((Original_address == null)) {
                 throw new global::System.ArgumentNullException("Original_address");
             }
@@ -5861,7 +5819,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
                     string passport_seria, 
                     string passport_number, 
                     string passport_given_by, 
-                    string passport_given_date, 
+                    System.DateTime passport_given_date, 
                     string address, 
                     string phone_number, 
                     string login, 
@@ -5874,7 +5832,7 @@ SELECT id_user, name, s_name, l_name, birthday, passport_seria, passport_number,
                     string Original_passport_seria, 
                     string Original_passport_number, 
                     string Original_passport_given_by, 
-                    string Original_passport_given_date, 
+                    System.DateTime Original_passport_given_date, 
                     string Original_address, 
                     string Original_phone_number, 
                     string Original_login, 

@@ -19,9 +19,7 @@ namespace demoOlimpAttemt1.models
         [StringLength(50)]
         public string phone_number { get; set; }
 
-        [Required]
-        [StringLength(50)]
-        public string contract_date { get; set; }
+        public DateTime contract_date { get; set; }
 
         public decimal total_cost { get; set; }
 

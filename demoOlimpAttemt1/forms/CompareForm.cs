@@ -116,8 +116,30 @@ namespace demoOlimpAttemt1.forms
         private void button2_Click(object sender, EventArgs e)
         {
             var item = compareStorage.Items[0];
-            AuthorizationForm authForm = new AuthorizationForm();
-            DialogResult result = 
+            AuthorizationForm authForm = new AuthorizationForm(0);
+            DialogResult result = authForm.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                this.Close();
+            }
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            compareStorage.Items.RemoveAt(0);
+            FillFields();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            compareStorage.Items.RemoveAt(1);
+            FillFields();
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            compareStorage.Items.RemoveAt(2);
+            FillFields();
         }
     }
 }
